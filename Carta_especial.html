@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Para alguien especial</title>
+
+    <style>
+        body {
+            background: #ffd6e7;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .carta {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px palevioletred;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: 0.6s;
+            margin-top: 15px;
+        }
+
+        .mostrar {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        button {
+            background: purple;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+
+        h2 {
+            color: purple;
+        }
+
+        /* Corazones */
+        .corazon {
+            position: fixed;
+            top: -10px;
+            color: pink;
+            font-size: 20px;
+            animation: caer linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h3>Escribe la contraseña 💌</h3>
+    <input type="password" id="clave" placeholder="Contraseña">
+    <br><br>
+    <button onclick="verificar()">Abrir carta</button>
+
+    <div id="carta" class="carta">
+        <h2>Para alguien especial 💜</h2>
+
+        <p>
+            Solo para recordarte que eres una persona muy valiosa  
+            y especial. Mereces cosas muy bonitas en tu vida.  
+            Nunca olvides lo increíble que eres para mi.
+        </p>
+
+        <p><b>Con mucho cariño genuino, itzel
+    </div>
+</div>
+
+<!-- Música -->
+<audio id="musica" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+function verificar() {
+    let clave = document.getElementById("clave").value;
+
+    if (clave === "Itzel") {
+        document.getElementById("carta").classList.add("mostrar");
+        document.getElementById("musica").play();
+        corazones();
+    } else {
+        alert("Contraseña incorrecta 💔");
+    }
+}
+
+/* Crear corazones cayendo */
+function corazones() {
+    for (let i = 0; i < 25; i++) {
+        let corazon = document.createElement("div");
+        corazon.className = "corazon";
+        corazon.textContent = "💗";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(corazon);
+    }
+}
+</script>
+
+</body>
+</html>
+
+
+    
+
+
+
+
+
+
+
